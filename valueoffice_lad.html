@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Value Office — Strategic Account LAD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oracle-red: #C74634;
+    --oracle-dark-red: #8B2A1F;
+    --oracle-warm: #E8533A;
+    --gold: #C8972B;
+    --gold-light: #E8B84B;
+    --cream: #FAF7F2;
+    --warm-white: #FDF9F4;
+    --ink: #1A1410;
+    --ink-mid: #3D2E26;
+    --ink-light: #6B5748;
+    --rule: rgba(200, 151, 43, 0.25);
+    --surface: rgba(255,255,255,0.7);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 60px;
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .topbar-brand .oracle-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--oracle-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .topbar-brand .oracle-mark svg { width: 18px; height: 18px; }
+
+  .topbar-brand .brand-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+
+  .topbar-brand .brand-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--oracle-red);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  nav.topnav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  nav.topnav a {
+    text-decoration: none;
+    color: var(--ink-light);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    transition: color 0.2s, background 0.2s;
+    position: relative;
+  }
+
+  nav.topnav a:hover { color: var(--oracle-red); }
+
+  nav.topnav a.active {
+    color: var(--oracle-red);
+    font-weight: 500;
+  }
+
+  nav.topnav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 1rem;
+    right: 1rem;
+    height: 2px;
+    background: var(--oracle-red);
+    border-radius: 1px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 130px 3rem 80px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-bg-ring {
+    position: absolute;
+    right: -200px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(199, 70, 52, 0.12);
+    pointer-events: none;
+  }
+
+  .hero-bg-ring::before {
+    content: '';
+    position: absolute;
+    inset: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 151, 43, 0.15);
+  }
+
+  .hero-bg-ring::after {
+    content: '';
+    position: absolute;
+    inset: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(199,70,52,0.06) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-eyebrow .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--oracle-red);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+  }
+
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--oracle-red);
+    animation: pulse 2s ease infinite;
+  }
+
+  .hero-eyebrow .label {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--ink-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.04;
+    color: var(--ink);
+    max-width: 700px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--oracle-red);
+  }
+
+  .hero-rule {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 2rem 0;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--ink-light);
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--oracle-red);
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.75rem 1.5rem;
+    border-radius: 3px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--oracle-dark-red);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid rgba(26,20,16,0.2);
+    border-radius: 3px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--oracle-red);
+    color: var(--oracle-red);
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--ink);
+    color: white;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 3px solid var(--oracle-red);
+  }
+
+  .stat-item {
+    padding: 2rem 2.5rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 5rem 3rem;
+    position: relative;
+  }
+
+  section + section {
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oracle-red);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .section-link {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--oracle-red);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .section-link:hover { border-bottom-color: var(--oracle-red); }
+
+  /* ── LEADERSHIP / ORG CHART ── */
+  .org-block {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .director-card {
+    background: var(--ink);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .director-card-top {
+    background: linear-gradient(135deg, var(--oracle-red) 0%, var(--oracle-dark-red) 100%);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .director-card-top::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .director-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 1rem;
+    border: 2px solid rgba(255,255,255,0.3);
+    overflow: hidden;
+  }
+
+  .director-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .director-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: white;
+    line-height: 1.2;
+  }
+
+  .director-title {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.06em;
+    margin-top: 0.25rem;
+  }
+
+  .director-card-body {
+    padding: 1.5rem 2rem 2rem;
+  }
+
+  .director-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .meta-row .meta-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+  }
+
+  .meta-row a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  .meta-row a:hover { color: var(--gold-light); }
+
+  .director-cta {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .org-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    transition: gap 0.2s;
+  }
+
+  .org-link:hover { gap: 0.8rem; }
+
+  /* ── ORG TREE ── */
+  .org-tree {
+    padding-top: 0.5rem;
+  }
+
+  .org-tree-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .org-team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .team-node {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+
+  .team-node:hover {
+    border-color: var(--oracle-red);
+    box-shadow: 0 4px 20px rgba(199,70,52,0.1);
+    transform: translateY(-1px);
+  }
+
+  .team-node .node-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: white;
+  }
+
+  .team-node .node-info .node-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .team-node .node-info .node-role {
+    font-size: 0.68rem;
+    color: var(--ink-light);
+    margin-top: 0.1rem;
+  }
+
+  /* ── PORTFOLIO CARDS ── */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .portfolio-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+
+  .portfolio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .portfolio-card.apps::before { background: var(--oracle-red); }
+  .portfolio-card.tech::before { background: var(--gold); }
+  .portfolio-card.ai::before { background: linear-gradient(90deg, #6B48CC, #C74634); }
+
+  .portfolio-card:hover {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .card-vertical {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card-vertical::before {
+    content: '';
+    width: 16px; height: 1px;
+    background: currentColor;
+  }
+
+  .portfolio-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .portfolio-card p {
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-stats {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .card-stat .val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .card-stat .lbl {
+    font-size: 0.65rem;
+    color: var(--ink-light);
+    letter-spacing: 0.06em;
+    margin-top: 0.1rem;
+  }
+
+  /* STATUS BADGES */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .badge-green { background: rgba(34,197,94,0.1); color: #16A34A; }
+  .badge-yellow { background: rgba(234,179,8,0.1); color: #CA8A04; }
+  .badge-blue { background: rgba(59,130,246,0.1); color: #2563EB; }
+  .badge .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+  /* ── MENU SECTION ── */
+  .menu-section { background: var(--warm-white); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .menu-item {
+    background: var(--warm-white);
+    padding: 2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .menu-item:hover { background: white; }
+
+  .menu-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .menu-item h4 {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.01em;
+  }
+
+  .menu-item p {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ── PERFORMANCE ── */
+  .perf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .perf-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+
+  .perf-card-title {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .perf-bar-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .perf-bar-item {}
+
+  .perf-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+  }
+
+  .perf-bar-name { font-size: 0.78rem; font-weight: 400; color: var(--ink); }
+  .perf-bar-val { font-size: 0.75rem; font-weight: 500; color: var(--oracle-red); }
+
+  .perf-bar-track {
+    height: 4px;
+    background: rgba(0,0,0,0.07);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .perf-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--oracle-red);
+    transition: width 1s ease;
+  }
+
+  .perf-bar-fill.gold { background: var(--gold); }
+
+  /* ── TIMELINE / ROADMAP ── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--oracle-red), var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 6px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--oracle-red);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--oracle-red);
+  }
+
+  .timeline-item.gold::before { background: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+
+  .timeline-date {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--oracle-red);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-item.gold .timeline-date { color: var(--gold); }
+
+  .timeline-title {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-meta { font-size: 0.7rem; letter-spacing: 0.05em; }
+
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.35); font-size: 0.72rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  /* ── DIVIDER ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .ornament-line { flex: 1; height: 1px; background: var(--rule); }
+  .ornament-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .org-block { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .perf-grid { grid-template-columns: 1fr; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .topbar { padding: 0 1.5rem; }
+    section { padding: 3rem 1.5rem; }
+    .hero { padding: 100px 1.5rem 3rem; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .org-team-grid { grid-template-columns: 1fr; }
+    nav.topnav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="oracle-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <ellipse cx="12" cy="12" rx="9" ry="9" stroke="white" stroke-width="2"/>
+        <ellipse cx="12" cy="12" rx="4" ry="9" stroke="white" stroke-width="1.5"/>
+        <line x1="3" y1="12" x2="21" y2="12" stroke="white" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-text">Value Office</div>
+      <div class="brand-sub">Strategic Account · LAD</div>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="#home" class="active">Home</a>
+    <a href="#portfolio">Portfólio de Valor</a>
+    <a href="#performance">Performance Multicloud</a>
+    <a href="#framework">Framework & Playbooks</a>
+    <a href="#comunicacao">Comunicação</a>
+    <a href="#repositorio">Repositório</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-ring"></div>
+
+  <div class="hero-eyebrow">
+    <span class="pill">
+      <span class="badge-dot" style="background:white;width:5px;height:5px;border-radius:50%"></span>
+      Oracle Value Office
+    </span>
+    <span class="dot"></span>
+    <span class="label">Strategic Account — Latin America & Digital</span>
+  </div>
+
+  <h1>
+    Valor <em>mensurável.</em><br>
+    Impacto <em>estratégico.</em>
+  </h1>
+
+  <div class="hero-rule"></div>
+
+  <p class="hero-desc">
+    O Value Office de Strategic Account LAD é o centro de excelência responsável por mensurar, comunicar e ampliar o valor gerado pelas iniciativas Oracle Cloud nas maiores contas da América Latina — conectando execução técnica a resultados de negócio.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#portfolio" class="btn-primary">
+      Ver Portfólio →
+    </a>
+    <a href="https://oracle.sharepoint.com/sites/valueoffice_strategicaccount_lad" target="_blank" class="btn-ghost">
+      Acessar SharePoint
+    </a>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-number">19</div>
+    <div class="stat-label">Iniciativas ativas<br>em portfólio</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">3</div>
+    <div class="stat-label">Verticais<br>Apps · Tech · IA</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">LAD</div>
+    <div class="stat-label">Cobertura<br>Latin America & Digital</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">Q2</div>
+    <div class="stat-label">Ciclo de revisão<br>FY25</div>
+  </div>
+</div>
+
+<!-- LIDERANÇA -->
+<section id="lideranca">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Organograma</div>
+      <h2 class="section-title">Liderança da Área</h2>
+    </div>
+    <a href="https://people.oracle.com/apex/f?p=8000:PERSON:612855614957170:ORG_CHART:::PERSON:nisilva" target="_blank" class="section-link">
+      Ver organograma completo →
+    </a>
+  </div>
+
+  <div class="org-block">
+    <!-- Director Card -->
+    <div class="director-card">
+      <div class="director-card-top">
+        <div class="director-avatar">NS</div>
+        <div class="director-name">Nicholas Silva</div>
+        <div class="director-title">Sr. Director, Value Office · Strategic Account LAD</div>
+      </div>
+      <div class="director-card-body">
+        <div class="director-meta">
+          <div class="meta-row">
+            <span class="meta-icon">📍</span>
+            Brasil — Latin America & Digital
+          </div>
+          <div class="meta-row">
+            <span class="meta-icon">🏢</span>
+            Oracle Value Office
+          </div>
+          <div class="meta-row">
+            <span class="meta-icon">🔗</span>
+            <a href="https://people.oracle.com/apex/f?p=8000:PERSON:612855614957170:ORG_CHART:::PERSON:nisilva" target="_blank">
+              Oracle People → nisilva
+            </a>
+          </div>
+        </div>
+        <div class="director-cta">
+          <a href="https://people.oracle.com/apex/f?p=8000:PERSON:612855614957170:ORG_CHART:::PERSON:nisilva" target="_blank" class="org-link">
+            Ver organograma completo →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Org Tree -->
+    <div class="org-tree">
+      <div class="org-tree-label">Estrutura de reportes diretos</div>
+      <div class="org-team-grid">
+        <div class="team-node">
+          <div class="node-avatar" style="background: var(--oracle-red)">VO</div>
+          <div class="node-info">
+            <div class="node-name">Value Architects</div>
+            <div class="node-role">Apps Cloud · Fusion</div>
+          </div>
+        </div>
+        <div class="team-node">
+          <div class="node-avatar" style="background: var(--gold)">OC</div>
+          <div class="node-info">
+            <div class="node-name">OCI Specialists</div>
+            <div class="node-role">Tech & Infrastructure</div>
+          </div>
+        </div>
+        <div class="team-node">
+          <div class="node-avatar" style="background: #6B48CC">AI</div>
+          <div class="node-info">
+            <div class="node-name">AI Value Team</div>
+            <div class="node-role">GenAI · OCI AI Services</div>
+          </div>
+        </div>
+        <div class="team-node">
+          <div class="node-avatar" style="background: #2563EB">FO</div>
+          <div class="node-info">
+            <div class="node-name">FinOps & Multicloud</div>
+            <div class="node-role">Cost Optimization</div>
+          </div>
+        </div>
+        <div class="team-node">
+          <div class="node-avatar" style="background: #16A34A">PM</div>
+          <div class="node-info">
+            <div class="node-name">Portfolio Management</div>
+            <div class="node-role">Business Case · KPIs</div>
+          </div>
+        </div>
+        <div class="team-node">
+          <div class="node-avatar" style="background: #C74634">GV</div>
+          <div class="node-info">
+            <div class="node-name">Governança</div>
+            <div class="node-role">Delivery · Reporting</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO DE VALOR -->
+<section id="portfolio">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Portfólio de Valor</div>
+      <h2 class="section-title">Iniciativas Estratégicas</h2>
+    </div>
+    <a href="#" class="section-link">Ver todas as 19 →</a>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-card apps">
+      <div class="card-vertical">Apps Cloud</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;">
+        <h3>Oracle Fusion<br>Applications</h3>
+        <span class="badge badge-green"><span class="badge-dot"></span>On Track</span>
+      </div>
+      <p>Modernização de ERP, HCM, SCM e CX para grandes contas LAD. Mensuração de ROI e aceleração de time-to-value.</p>
+      <div class="card-stats">
+        <div class="card-stat">
+          <div class="val">8</div>
+          <div class="lbl">Projetos ativos</div>
+        </div>
+        <div class="card-stat">
+          <div class="val">92%</div>
+          <div class="lbl">Health Score</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card tech">
+      <div class="card-vertical">OCI & Infrastructure</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;">
+        <h3>Oracle Cloud<br>Infrastructure</h3>
+        <span class="badge badge-yellow"><span class="badge-dot"></span>Em Revisão</span>
+      </div>
+      <p>Migração de workloads legados, modernização de banco de dados, FinOps e otimização de custos multicloud.</p>
+      <div class="card-stats">
+        <div class="card-stat">
+          <div class="val">6</div>
+          <div class="lbl">Projetos ativos</div>
+        </div>
+        <div class="card-stat">
+          <div class="val">78%</div>
+          <div class="lbl">Health Score</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card ai">
+      <div class="card-vertical">Inteligência Artificial</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;">
+        <h3>AI & GenAI<br>Initiatives</h3>
+        <span class="badge badge-blue"><span class="badge-dot"></span>Em Expansão</span>
+      </div>
+      <p>Casos de uso de GenAI, OCI AI Services, integração com Fusion AI e criação de business cases de valor para IA.</p>
+      <div class="card-stats">
+        <div class="card-stat">
+          <div class="val">5</div>
+          <div class="lbl">Projetos ativos</div>
+        </div>
+        <div class="card-stat">
+          <div class="val">+3</div>
+          <div class="lbl">Pipeline Q3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAVEGAÇÃO / MENU PRINCIPAL -->
+<section class="menu-section" id="navegacao">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Navegação</div>
+      <h2 class="section-title">O que você encontra aqui</h2>
+    </div>
+  </div>
+
+  <div class="menu-grid">
+    <a href="#home" class="menu-item">
+      <div class="menu-icon" style="background:rgba(199,70,52,0.1);">🏠</div>
+      <h4>Home</h4>
+      <p>Visão geral, destaques da área e indicadores consolidados do portfólio LAD.</p>
+    </a>
+    <a href="#portfolio" class="menu-item">
+      <div class="menu-icon" style="background:rgba(200,151,43,0.1);">📊</div>
+      <h4>Portfólio de Valor</h4>
+      <p>Status dos projetos de Apps, Tech e IA. Business cases, KPIs e health score.</p>
+    </a>
+    <a href="#performance" class="menu-item">
+      <div class="menu-icon" style="background:rgba(37,99,235,0.1);">☁️</div>
+      <h4>Performance Multicloud</h4>
+      <p>Dashboards de custos (FinOps) e eficiência operacional em OCI e multicloud.</p>
+    </a>
+    <a href="#framework" class="menu-item">
+      <div class="menu-icon" style="background:rgba(107,72,204,0.1);">📐</div>
+      <h4>Framework & Playbooks</h4>
+      <p>Metodologias de mensuração de valor, templates de business case e modelos financeiros.</p>
+    </a>
+    <a href="#comunicacao" class="menu-item">
+      <div class="menu-icon" style="background:rgba(22,163,74,0.1);">📣</div>
+      <h4>Comunicação</h4>
+      <p>Roadmaps, newsletters internas e conquistas do time Value Office LAD.</p>
+    </a>
+    <a href="#repositorio" class="menu-item">
+      <div class="menu-icon" style="background:rgba(0,0,0,0.05);">🗄️</div>
+      <h4>Repositório</h4>
+      <p>Documentação técnica, atas de governança, contratos e materiais de referência.</p>
+    </a>
+  </div>
+</section>
+
+<!-- PERFORMANCE MULTICLOUD -->
+<section id="performance">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Performance Multicloud · FinOps</div>
+      <h2 class="section-title">Eficiência & Custos</h2>
+    </div>
+    <a href="#" class="section-link">Ver dashboard completo →</a>
+  </div>
+
+  <div class="perf-grid">
+    <div class="perf-card">
+      <div class="perf-card-title">
+        Utilização por Serviço OCI
+        <span class="badge badge-green"><span class="badge-dot"></span>Atualizado</span>
+      </div>
+      <div class="perf-bar-list">
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">Compute & VM</span>
+            <span class="perf-bar-val">87%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill" style="width:87%"></div></div>
+        </div>
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">Database (ATP/ADW)</span>
+            <span class="perf-bar-val">74%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill" style="width:74%"></div></div>
+        </div>
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">Object Storage</span>
+            <span class="perf-bar-val">62%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill gold" style="width:62%"></div></div>
+        </div>
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">Networking / FastConnect</span>
+            <span class="perf-bar-val">91%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill" style="width:91%"></div></div>
+        </div>
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">OCI AI Services</span>
+            <span class="perf-bar-val">43%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill gold" style="width:43%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="perf-card">
+      <div class="perf-card-title">
+        Health Score por Conta
+        <span class="badge badge-blue"><span class="badge-dot"></span>Q2 FY25</span>
+      </div>
+      <div class="perf-bar-list">
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">VIVO / Telefônica</span>
+            <span class="perf-bar-val">94%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill" style="width:94%"></div></div>
+        </div>
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">TIM Brasil</span>
+            <span class="perf-bar-val">88%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">Claro / América Móvil</span>
+            <span class="perf-bar-val">76%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill gold" style="width:76%"></div></div>
+        </div>
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">Mercado Livre</span>
+            <span class="perf-bar-val">82%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="perf-bar-item">
+          <div class="perf-bar-header">
+            <span class="perf-bar-name">Unimed</span>
+            <span class="perf-bar-val">69%</span>
+          </div>
+          <div class="perf-bar-track"><div class="perf-bar-fill gold" style="width:69%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP / COMUNICAÇÃO -->
+<section id="comunicacao">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Comunicação & Roadmap</div>
+      <h2 class="section-title">Agenda Estratégica</h2>
+    </div>
+    <a href="#" class="section-link">Ver todas as iniciativas →</a>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;">
+    <div>
+      <div class="org-tree-label" style="margin-bottom:1.5rem;">Roadmap de Entregas · FY25</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Q1 FY25 · Concluído</div>
+          <div class="timeline-title">Onboarding do Value Office LAD</div>
+          <div class="timeline-desc">Estruturação da área, alinhamento de processos e definição do modelo de governança de portfólio.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Q2 FY25 · Em andamento</div>
+          <div class="timeline-title">Control Tower — Portfólio VIVO & TIM</div>
+          <div class="timeline-desc">Lançamento do dashboard de controle de 19 iniciativas com KPIs financeiros e de valor.</div>
+        </div>
+        <div class="timeline-item gold">
+          <div class="timeline-date">Q3 FY25 · Planejado</div>
+          <div class="timeline-title">Framework de Business Case OCI</div>
+          <div class="timeline-desc">Publicação do playbook de mensuração de valor para iniciativas de infraestrutura e IA.</div>
+        </div>
+        <div class="timeline-item gold">
+          <div class="timeline-date">Q4 FY25 · Planejado</div>
+          <div class="timeline-title">Executive Review · LAD Summit</div>
+          <div class="timeline-desc">Apresentação consolidada de resultados de valor para liderança C-Level de contas estratégicas.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="org-tree-label" style="margin-bottom:1.5rem;">Destaques Recentes</div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="background:white;border:1px solid var(--rule);border-radius:4px;padding:1.25rem 1.5rem;">
+          <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--oracle-red);margin-bottom:0.4rem;">Novo · Mar 2025</div>
+          <div style="font-size:0.88rem;font-weight:500;color:var(--ink);margin-bottom:0.3rem;">Business Case — Oracle Fusion Planning @ TIM</div>
+          <div style="font-size:0.75rem;color:var(--ink-light);line-height:1.6;">Documento de business case com premissas financeiras detalhadas e modelo de retorno para implantação de Cloud Planning.</div>
+        </div>
+        <div style="background:white;border:1px solid var(--rule);border-radius:4px;padding:1.25rem 1.5rem;">
+          <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;">Destaque · Fev 2025</div>
+          <div style="font-size:0.88rem;font-weight:500;color:var(--ink);margin-bottom:0.3rem;">Control Tower Dashboard — 19 Iniciativas VIVO</div>
+          <div style="font-size:0.75rem;color:var(--ink-light);line-height:1.6;">Ferramenta de acompanhamento em HTML com drag-and-drop Kanban, KPIs financeiros e exportação Excel.</div>
+        </div>
+        <div style="background:white;border:1px solid var(--rule);border-radius:4px;padding:1.25rem 1.5rem;">
+          <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#2563EB;margin-bottom:0.4rem;">Em Revisão · Jan 2025</div>
+          <div style="font-size:0.88rem;font-weight:500;color:var(--ink);margin-bottom:0.3rem;">Business Outcome Model — Infográfico Interativo</div>
+          <div style="font-size:0.75rem;color:var(--ink-light);line-height:1.6;">Layout circular animado do modelo de reinvestimento de valor Oracle, com identidade visual alinhada à marca.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section id="framework" style="background:var(--ink);color:white;">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow" style="color:var(--gold-light);">Framework & Playbooks</div>
+      <h2 class="section-title" style="color:white;">Metodologia de Valor</h2>
+    </div>
+    <a href="#" class="section-link" style="color:var(--gold-light);">Acessar repositório →</a>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;">
+    <div style="padding:2rem;background:rgba(255,255,255,0.03);">
+      <div style="font-size:1.8rem;margin-bottom:1rem;">📐</div>
+      <div style="font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.85);margin-bottom:0.4rem;">Value Framework</div>
+      <div style="font-size:0.73rem;color:rgba(255,255,255,0.4);line-height:1.6;">Metodologia Oracle para mensuração e comunicação de valor em iniciativas cloud.</div>
+    </div>
+    <div style="padding:2rem;background:rgba(255,255,255,0.03);">
+      <div style="font-size:1.8rem;margin-bottom:1rem;">💼</div>
+      <div style="font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.85);margin-bottom:0.4rem;">Business Case Templates</div>
+      <div style="font-size:0.73rem;color:rgba(255,255,255,0.4);line-height:1.6;">Templates prontos para Apps Cloud, OCI e IA com modelos financeiros pré-configurados.</div>
+    </div>
+    <div style="padding:2rem;background:rgba(255,255,255,0.03);">
+      <div style="font-size:1.8rem;margin-bottom:1rem;">📈</div>
+      <div style="font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.85);margin-bottom:0.4rem;">ROI Calculator</div>
+      <div style="font-size:0.73rem;color:rgba(255,255,255,0.4);line-height:1.6;">Calculadora de retorno sobre investimento com benchmarks de mercado para telecom e enterprise.</div>
+    </div>
+    <div style="padding:2rem;background:rgba(255,255,255,0.03);">
+      <div style="font-size:1.8rem;margin-bottom:1rem;">🎯</div>
+      <div style="font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.85);margin-bottom:0.4rem;">Playbooks de Vertical</div>
+      <div style="font-size:0.73rem;color:rgba(255,255,255,0.4);line-height:1.6;">Guias específicos por indústria: Telecom, Financial Services, Retail e outros setores LAD.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REPOSITÓRIO -->
+<section id="repositorio">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Repositório</div>
+      <h2 class="section-title">Documentação & Governança</h2>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+    <div style="background:white;border:1px solid var(--rule);border-radius:4px;padding:1.5rem;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--oracle-red)'" onmouseout="this.style.borderColor='var(--rule)'">
+      <div style="font-size:1.5rem;margin-bottom:0.75rem;">📁</div>
+      <div style="font-size:0.85rem;font-weight:500;color:var(--ink);margin-bottom:0.3rem;">Atas de Governança</div>
+      <div style="font-size:0.73rem;color:var(--ink-light);">Registros de decisões, steering committee e revisões de portfólio.</div>
+    </div>
+    <div style="background:white;border:1px solid var(--rule);border-radius:4px;padding:1.5rem;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--oracle-red)'" onmouseout="this.style.borderColor='var(--rule)'">
+      <div style="font-size:1.5rem;margin-bottom:0.75rem;">📄</div>
+      <div style="font-size:0.85rem;font-weight:500;color:var(--ink);margin-bottom:0.3rem;">Documentação Técnica</div>
+      <div style="font-size:0.73rem;color:var(--ink-light);">Arquiteturas de referência, whitepapers OCI e guias de implementação.</div>
+    </div>
+    <div style="background:white;border:1px solid var(--rule);border-radius:4px;padding:1.5rem;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--oracle-red)'" onmouseout="this.style.borderColor='var(--rule)'">
+      <div style="font-size:1.5rem;margin-bottom:0.75rem;">🎤</div>
+      <div style="font-size:0.85rem;font-weight:500;color:var(--ink);margin-bottom:0.3rem;">Apresentações Executivas</div>
+      <div style="font-size:0.73rem;color:var(--ink-light);">Decks de QBR, Executive Briefings e materiais de valor para C-Level.</div>
+    </div>
+    <div style="background:white;border:1px solid var(--rule);border-radius:4px;padding:1.5rem;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--oracle-red)'" onmouseout="this.style.borderColor='var(--rule)'">
+      <div style="font-size:1.5rem;margin-bottom:0.75rem;">🔢</div>
+      <div style="font-size:0.85rem;font-weight:500;color:var(--ink);margin-bottom:0.3rem;">Modelos Financeiros</div>
+      <div style="font-size:0.73rem;color:var(--ink-light);">Planilhas de TCO, business case e análise de retorno financeiro.</div>
+    </div>
+    <div style="background:white;border:1px solid var(--rule);border-radius:4px;padding:1.5rem;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--oracle-red)'" onmouseout="this.style.borderColor='var(--rule)'">
+      <div style="font-size:1.5rem;margin-bottom:0.75rem;">📋</div>
+      <div style="font-size:0.85rem;font-weight:500;color:var(--ink);margin-bottom:0.3rem;">Contratos & SOWs</div>
+      <div style="font-size:0.73rem;color:var(--ink-light);">Escopos de trabalho, contratos de suporte e acordos de nível de serviço.</div>
+    </div>
+    <div style="background:white;border:1px solid var(--rule);border-radius:4px;padding:1.5rem;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--oracle-red)'" onmouseout="this.style.borderColor='var(--rule)'">
+      <div style="font-size:1.5rem;margin-bottom:0.75rem;">🗞️</div>
+      <div style="font-size:0.85rem;font-weight:500;color:var(--ink);margin-bottom:0.3rem;">Newsletters Internas</div>
+      <div style="font-size:0.73rem;color:var(--ink-light);">Comunicados periódicos com atualizações de portfólio, conquistas e agenda do time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Value Office — Strategic Account LAD</div>
+    <div class="footer-meta">Oracle Corporation · Uso interno · Atualizado março 2025</div>
+  </div>
+  <div class="footer-links">
+    <a href="https://oracle.sharepoint.com/sites/valueoffice_strategicaccount_lad" target="_blank">SharePoint</a>
+    <a href="https://people.oracle.com/apex/f?p=8000:PERSON:612855614957170:ORG_CHART:::PERSON:nisilva" target="_blank">Oracle People</a>
+    <a href="#home">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<script>
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id], .hero[id]');
+  const navLinks = document.querySelectorAll('nav.topnav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`nav.topnav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Animate bars on scroll
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.perf-bar-fill').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => { bar.style.width = w; }, 100);
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.perf-card').forEach(c => barObserver.observe(c));
+</script>
+</body>
+</html>
